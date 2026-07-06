@@ -77,6 +77,16 @@ function agregarEventosBotones() {
     });
 };
 
+async function obtenerDetalle(id) {
+    try {
+        const respuesta = await fetch(`https://thesimpsonsapi.com/api/characters/${id}`);
+        const personaje = await respuesta.json();
+        mostrarDetalle(personaje);
+    } catch (error) {
+        console.log(error);
+    }
+}
+
 obtenerPersonajes();
 
 btnBuscar.addEventListener("click", buscarPersonajes);

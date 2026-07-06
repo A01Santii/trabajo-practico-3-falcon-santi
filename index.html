@@ -8,6 +8,23 @@
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+    <div class="container mt-4">
+        <h1 class="text-center mb-4">Personajes de Los Simpson</h1>
+        <!-- BUSCADOR -->
+        <div class="row mb-4">
+            <div class="col-md-10">
+                <input type="text" id="txtBuscar" class="form-control" placeholder="Buscar personaje...">
+            </div>
+            <div class="col-md-2">
+                <button id="btnBuscar" class="btn btn-warning w-100">
+                    Buscar
+                </button>
+            </div>
+        </div>
+        <!-- TARJETAS -->
+        <div id="contenedorPersonajes" class="row">
+        </div>
+    </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/app.js"></script>
 </body>

@@ -44,6 +44,7 @@ function mostrarPersonajes(listaPersonajes) {
     `;
     contenedorPersonajes.innerHTML += tarjeta;
     });
+    agregarEventosBotones();
 };
 
 function buscarPersonajes() {
@@ -65,6 +66,16 @@ function buscarPersonajes() {
     }
     mostrarPersonajes(resultados);
 }
+
+function agregarEventosBotones() {
+    const botones = document.querySelectorAll(".btnDetalle");
+    botones.forEach(function(boton){
+        boton.addEventListener("click", function(){
+            const id = boton.dataset.id;
+            obtenerDetalle(id);
+        });
+    });
+};
 
 obtenerPersonajes();
 

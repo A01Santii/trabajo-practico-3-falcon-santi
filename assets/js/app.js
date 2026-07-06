@@ -45,4 +45,26 @@ function mostrarPersonajes(listaPersonajes) {
     });
 };
 
+function buscarPersonajes() {
+    const texto = txtBuscar.value.trim();
+    if (texto === "") {
+        alert("Escribí un nombre para buscar.");
+        return;
+    }
+    const resultados = personajes.filter(function(personaje) {
+        return personaje.name.toLowerCase().includes(texto.toLowerCase());
+    });
+    if (resultados.length === 0) {
+        contenedorPersonajes.innerHTML = `
+            <p class="text-center">
+                No se encontraron personajes.
+            </p>
+        `;
+        return;
+    }
+    mostrarPersonajes(resultados);
+}
+
 obtenerPersonajes();
+
+btnBuscar.addEventListener("click", buscarPersonajes);

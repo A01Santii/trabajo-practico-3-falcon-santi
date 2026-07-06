@@ -87,6 +87,27 @@ async function obtenerDetalle(id) {
     }
 }
 
+function mostrarDetalle(personaje) {
+    const imagen = "https://cdn.thesimpsonsapi.com/500" + personaje.portrait_path;
+    contenidoModal.innerHTML = `
+        <div class="text-center">
+            <img
+                src="${imagen}"
+                class="img-fluid mb-3"
+                style="max-height:300px;">
+            <h3>${personaje.name}</h3>
+            <p><strong>Edad:</strong> ${personaje.age}</p>
+            <p><strong>Nacimiento:</strong> ${personaje.birthday}</p>
+            <p><strong>Género:</strong> ${personaje.gender}</p>
+            <p><strong>Ocupación:</strong> ${personaje.occupation}</p>
+            <p><strong>Estado:</strong> ${personaje.status}</p>
+            <p><strong>Frase:</strong> ${personaje.phrases[0]}</p>
+        </div>
+    `;
+    const modal = new bootstrap.Modal(document.getElementById("modalDetalle"));
+    modal.show();
+}
+
 obtenerPersonajes();
 
 btnBuscar.addEventListener("click", buscarPersonajes);

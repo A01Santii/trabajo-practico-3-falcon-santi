@@ -37,6 +37,7 @@ function mostrarPersonajes(listaPersonajes) {
                     <p>
                         <strong>Estado:</strong> ${personaje.status}
                     </p>
+                    <button class="btn btn-primary btnDetalle" data-id="${personaje.id}">Ver detalle</button>
                 </div>
             </div>
         </div>

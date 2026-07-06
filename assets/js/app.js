@@ -1,0 +1,48 @@
+const contenedorPersonajes = document.getElementById("contenedorPersonajes");
+const txtBuscar = document.getElementById("txtBuscar");
+const btnBuscar = document.getElementById("btnBuscar");
+
+let personajes = [];
+
+async function obtenerPersonajes() {
+    try {
+        const respuesta = await fetch("https://thesimpsonsapi.com/api/characters");
+        const datos = await respuesta.json();
+        personajes = datos.results;
+        mostrarPersonajes(personajes);
+    } catch (error) {
+        console.log("Ocurrió un error");
+        console.log(error);
+    }
+};
+
+function mostrarPersonajes(listaPersonajes) {
+    contenedorPersonajes.innerHTML = "";
+    listaPersonajes.forEach(function(personaje) {
+    const imagen = "https://cdn.thesimpsonsapi.com/500" + personaje.portrait_path;
+    const tarjeta = `
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img
+                    src="${imagen}"
+                    class="card-img-top"
+                    alt="${personaje.name}">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        ${personaje.name}
+                    </h5>
+                    <p>
+                        <strong>Ocupación:</strong> ${personaje.occupation}
+                    </p>
+                    <p>
+                        <strong>Estado:</strong> ${personaje.status}
+                    </p>
+                </div>
+            </div>
+        </div>
+    `;
+    contenedorPersonajes.innerHTML += tarjeta;
+    });
+};
+
+obtenerPersonajes();
